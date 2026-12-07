@@ -4,12 +4,13 @@ import com.example.R
 
 object KashmirCatalog {
 
-    val sites: List<KashmirSite> = listOf(
+    private val coreSites: List<KashmirSite> = listOf(
         KashmirSite(
             id = "dal_lake",
             name = "Dal Lake & Floating Gardens",
             kashmiriSubtitle = "Jewel in the Crown of Srinagar",
             region = "Srinagar",
+            district = KashmirDistrict.SRINAGAR,
             categories = listOf(LandmarkCategory.LANDMARKS, LandmarkCategory.LIVING_CULTURE),
             era = "Living Waterways • Centuries Old",
             elevation = "1,583 m",
@@ -39,6 +40,7 @@ object KashmirCatalog {
             name = "Shalimar Bagh",
             kashmiriSubtitle = "Farah Baksh & Faiz Baksh • Abode of Love",
             region = "Srinagar",
+            district = KashmirDistrict.SRINAGAR,
             categories = listOf(LandmarkCategory.MUGHAL_GARDENS, LandmarkCategory.LANDMARKS),
             era = "1619 CE • Emperor Jahangir",
             elevation = "1,605 m",
@@ -68,6 +70,7 @@ object KashmirCatalog {
             name = "Jamia Masjid, Nowhatta",
             kashmiriSubtitle = "Grand Congregational Mosque of Old Srinagar",
             region = "Old City, Srinagar",
+            district = KashmirDistrict.SRINAGAR,
             categories = listOf(LandmarkCategory.SACRED_HERITAGE, LandmarkCategory.LIVING_CULTURE),
             era = "1394 – 1402 CE • Sultan Sikandar",
             elevation = "1,586 m",
@@ -97,6 +100,7 @@ object KashmirCatalog {
             name = "Shankaracharya Temple",
             kashmiriSubtitle = "Jyestheswara • Crown of Takht-e-Sulaiman",
             region = "Zabarwan Hill, Srinagar",
+            district = KashmirDistrict.SRINAGAR,
             categories = listOf(LandmarkCategory.SACRED_HERITAGE, LandmarkCategory.LANDMARKS),
             era = "c. 9th Century CE (Ancient Origins)",
             elevation = "1,852 m",
@@ -117,14 +121,14 @@ object KashmirCatalog {
             ),
             latitude = 34.0790,
             longitude = 74.8434,
-            imageRes = R.drawable.img_cultural_heritage_1796609659213,
-            featured = false
+            imageRes = R.drawable.img_cultural_heritage_1796609659213
         ),
         KashmirSite(
             id = "nishat_bagh",
             name = "Nishat Bagh",
             kashmiriSubtitle = "The Garden of Joy",
             region = "Srinagar",
+            district = KashmirDistrict.SRINAGAR,
             categories = listOf(LandmarkCategory.MUGHAL_GARDENS, LandmarkCategory.LANDMARKS),
             era = "1633 CE • Asaf Khan",
             elevation = "1,610 m",
@@ -144,14 +148,14 @@ object KashmirCatalog {
             ),
             latitude = 34.1246,
             longitude = 74.8812,
-            imageRes = R.drawable.img_mughal_gardens_1796609659733,
-            featured = false
+            imageRes = R.drawable.img_mughal_gardens_1796609659733
         ),
         KashmirSite(
             id = "khanqah_e_moula",
             name = "Khanqah-e-Moula",
             kashmiriSubtitle = "Shrine of Shah-e-Hamdan on the Jhelum",
             region = "Zaina Kadal, Srinagar",
+            district = KashmirDistrict.SRINAGAR,
             categories = listOf(LandmarkCategory.SACRED_HERITAGE, LandmarkCategory.LIVING_CULTURE),
             era = "1395 CE • Built in Honor of Mir Sayyid Ali Hamdani",
             elevation = "1,585 m",
@@ -171,14 +175,41 @@ object KashmirCatalog {
             ),
             latitude = 34.0924,
             longitude = 74.8058,
-            imageRes = R.drawable.img_cultural_heritage_1796609659213,
-            featured = false
+            imageRes = R.drawable.img_cultural_heritage_1796609659213
+        ),
+        KashmirSite(
+            id = "pari_mahal",
+            name = "Pari Mahal",
+            kashmiriSubtitle = "Abode of Fairies • Terrace of Astronomy",
+            region = "Zabarwan Spur, Srinagar",
+            district = KashmirDistrict.SRINAGAR,
+            categories = listOf(LandmarkCategory.MUGHAL_GARDENS, LandmarkCategory.LANDMARKS),
+            era = "c. 1650 CE • Prince Dara Shikoh",
+            elevation = "1,740 m",
+            bestSeason = "Mar – Nov",
+            visitingHours = "9:30 AM – 7:30 PM",
+            tagline = "Seven dramatic vaulted stone terraces built as a royal library and Sufi observatory overlooking Dal Lake.",
+            story = "Perched on a wooded spur above Chashme Shahi, Pari Mahal is a hauntingly romantic seven-terraced Mughal garden monument built around 1650 by Emperor Shah Jahan's eldest son, the scholar-prince Dara Shikoh. Unlike fountain-filled valley gardens, Pari Mahal relies on underground spring channels, sweeping arched stone arcades, and dramatic cliffside framing.",
+            culturalSignificance = "Dedicated to Dara Shikoh's Sufi mentor Mulla Shah Badakhshi, Pari Mahal functioned as a center for astronomy, astrology, and philosophical translation—symbolizing Kashmir's historic legacy as a crossroads of Persian literature and contemplative scholarship.",
+            highlights = listOf(
+                "Watch sunset illuminate Dal Lake, Hazratbal's white dome, and the Srinagar skyline from the topmost vaulted terrace",
+                "Explore the arched Mughal brickwork chambers and cool domed baradari pavilions",
+                "Pair with Chashme Shahi ('Royal Spring') just five minutes down the hill to taste crisp natural mountain spring water"
+            ),
+            visitorTips = listOf(
+                "Plan to arrive 45 minutes before sunset—the silhouette of the stone arches against dusk skies is unforgettable",
+                "Carry a light jacket even in summer, as breezes along the Zabarwan spur cool quickly after sundown"
+            ),
+            latitude = 34.0837,
+            longitude = 74.8768,
+            imageRes = R.drawable.img_mughal_gardens_1796609659733
         ),
         KashmirSite(
             id = "martand_sun_temple",
             name = "Martand Sun Temple",
             kashmiriSubtitle = "Karkota Dynasty Monument on the Karewa Plateau",
             region = "Mattan, Anantnag",
+            district = KashmirDistrict.ANANTNAG,
             categories = listOf(LandmarkCategory.LANDMARKS, LandmarkCategory.SACRED_HERITAGE),
             era = "8th Century CE • Emperor Lalitaditya Muktapida",
             elevation = "1,720 m",
@@ -198,14 +229,42 @@ object KashmirCatalog {
             ),
             latitude = 33.7458,
             longitude = 75.2202,
-            imageRes = R.drawable.img_cultural_heritage_1796609659213,
-            featured = false
+            imageRes = R.drawable.img_cultural_heritage_1796609659213
+        ),
+        KashmirSite(
+            id = "pahalgam",
+            name = "Pahalgam & Betaab Valley",
+            kashmiriSubtitle = "Valley of the Shepherds • Lidder Basin",
+            region = "Pahalgam, Anantnag",
+            district = KashmirDistrict.ANANTNAG,
+            categories = listOf(LandmarkCategory.ALPINE_VALLEYS, LandmarkCategory.LIVING_CULTURE),
+            era = "Ancient Shepherd Settlement",
+            elevation = "2,130 m",
+            bestSeason = "Apr – Nov",
+            visitingHours = "Open daily (Valley shuttles 8:00 AM – 5:30 PM)",
+            tagline = "Glacial turquoise Lidder waters, cedar-scented meadows, and timeless Gujjar & Bakarwal pastoral trails.",
+            story = "Set at the confluence of the East and West Lidder rivers, Pahalgam ('Village of Shepherds') unfolds into some of the most serene high valleys in the Himalayas. From the emerald amphitheater of Betaab Valley to the quiet pine pastures of Aru and the highland ridge of Baisaran, snowmelt streams and towering deodars surround every path.",
+            culturalSignificance = "Pahalgam is a living window into Kashmir's nomadic pastoral traditions. Each summer, Gujjar and Bakarwal shepherd families migrate up through the Lidder pastures with their flocks, preserving woven wool crafts, alpine dairy customs, and centuries-old mountain hospitality.",
+            highlights = listOf(
+                "Wander beside the crystalline glacial stream and birch groves of Betaab Valley",
+                "Spend a quiet morning in Aru Valley—gateway to the Kolahoi Glacier and Tarsar-Marsar lakes",
+                "Stop at Mamleshwar Temple, a small 12th-century carved stone shrine nestled near the Lidder banks",
+                "Drive past Pampore's violet saffron fields (Oct–Nov) and Avantipur's 9th-century ruins en route from Srinagar"
+            ),
+            visitorTips = listOf(
+                "Local union taxis are required for Aru, Betaab, and Chandanwari valleys—rates are fixed at the Pahalgam stand",
+                "Stay overnight in Aru or beside the Lidder River to experience Pahalgam after day-trippers depart"
+            ),
+            latitude = 34.0161,
+            longitude = 75.3150,
+            imageRes = R.drawable.img_alpine_valley_1796609661856
         ),
         KashmirSite(
             id = "gulmarg",
             name = "Gulmarg & Apharwat Meadow",
             kashmiriSubtitle = "Meadow of Flowers • Pir Panjal Highlands",
-            region = "Baramulla",
+            region = "Gulmarg, Baramulla",
+            district = KashmirDistrict.BARAMULLA,
             categories = listOf(LandmarkCategory.ALPINE_VALLEYS, LandmarkCategory.LANDMARKS),
             era = "Historic Royal Retreat • 16th Century Onward",
             elevation = "2,650 m – 3,980 m",
@@ -228,63 +287,12 @@ object KashmirCatalog {
             longitude = 74.3805,
             imageRes = R.drawable.img_alpine_valley_1796609661856,
             featured = true
-        ),
-        KashmirSite(
-            id = "pahalgam",
-            name = "Pahalgam & Betaab Valley",
-            kashmiriSubtitle = "Valley of the Shepherds • Lidder Basin",
-            region = "Anantnag",
-            categories = listOf(LandmarkCategory.ALPINE_VALLEYS, LandmarkCategory.LIVING_CULTURE),
-            era = "Ancient Shepherd Settlement",
-            elevation = "2,130 m",
-            bestSeason = "Apr – Nov",
-            visitingHours = "Open daily (Valley shuttles 8:00 AM – 5:30 PM)",
-            tagline = "Glacial turquoise Lidder waters, cedar-scented meadows, and timeless Gujjar & Bakarwal pastoral trails.",
-            story = "Set at the confluence of the East and West Lidder rivers, Pahalgam ('Village of Shepherds') unfolds into some of the most serene high valleys in the Himalayas. From the emerald amphitheater of Betaab Valley to the quiet pine pastures of Aru and the highland ridge of Baisaran, snowmelt streams and towering deodars surround every path.",
-            culturalSignificance = "Pahalgam is a living window into Kashmir's nomadic pastoral traditions. Each summer, Gujjar and Bakarwal shepherd families migrate up through the Lidder pastures with their flocks, preserving woven wool crafts, alpine dairy customs, and centuries-old mountain hospitality.",
-            highlights = listOf(
-                "Wander beside the crystalline glacial stream and birch groves of Betaab Valley",
-                "Spend a quiet morning in Aru Valley—gateway to the Kolahoi Glacier and Tarsar-Marsar lakes",
-                "Stop at Mamleshwar Temple, a small 12th-century carved stone shrine nestled near the Lidder banks",
-                "Drive past Pampore's violet saffron fields (Oct–Nov) and Avantipur's 9th-century ruins en route from Srinagar"
-            ),
-            visitorTips = listOf(
-                "Local union taxis are required for Aru, Betaab, and Chandanwari valleys—rates are fixed at the Pahalgam stand",
-                "Stay overnight in Aru or beside the Lidder River to experience Pahalgam after day-trippers depart"
-            ),
-            latitude = 34.0161,
-            longitude = 75.3150,
-            imageRes = R.drawable.img_alpine_valley_1796609661856,
-            featured = false
-        ),
-        KashmirSite(
-            id = "pari_mahal",
-            name = "Pari Mahal",
-            kashmiriSubtitle = "Abode of Fairies • Terrace of Astronomy",
-            region = "Zabarwan Spur, Srinagar",
-            categories = listOf(LandmarkCategory.MUGHAL_GARDENS, LandmarkCategory.LANDMARKS),
-            era = "c. 1650 CE • Prince Dara Shikoh",
-            elevation = "1,740 m",
-            bestSeason = "Mar – Nov",
-            visitingHours = "9:30 AM – 7:30 PM",
-            tagline = "Seven dramatic vaulted stone terraces built as a royal library and Sufi observatory overlooking Dal Lake.",
-            story = "Perched on a wooded spur above Chashme Shahi, Pari Mahal is a hauntingly romantic seven-terraced Mughal garden monument built around 1650 by Emperor Shah Jahan's eldest son, the scholar-prince Dara Shikoh. Unlike fountain-filled valley gardens, Pari Mahal relies on underground spring channels, sweeping arched stone arcades, and dramatic cliffside framing.",
-            culturalSignificance = "Dedicated to Dara Shikoh's Sufi mentor Mulla Shah Badakhshi, Pari Mahal functioned as a center for astronomy, astrology, and philosophical translation—symbolizing Kashmir's historic legacy as a crossroads of Persian literature and contemplative scholarship.",
-            highlights = listOf(
-                "Watch sunset illuminate Dal Lake, Hazratbal's white dome, and the Srinagar skyline from the topmost vaulted terrace",
-                "Explore the arched Mughal brickwork chambers and cool domed baradari pavilions",
-                "Pair with Chashme Shahi ('Royal Spring') just five minutes down the hill to taste crisp natural mountain spring water"
-            ),
-            visitorTips = listOf(
-                "Plan to arrive 45 minutes before sunset—the silhouette of the stone arches against dusk skies is unforgettable",
-                "Carry a light jacket even in summer, as breezes along the Zabarwan spur cool quickly after sundown"
-            ),
-            latitude = 34.0837,
-            longitude = 74.8768,
-            imageRes = R.drawable.img_mughal_gardens_1796609659733,
-            featured = false
         )
     )
+
+    val sites: List<KashmirSite> = coreSites + KashmirDistrictSites.districtSites
+
+    fun countByDistrict(district: KashmirDistrict): Int = sites.count { it.district == district }
 
     val crafts: List<CraftTradition> = listOf(
         CraftTradition(
@@ -307,7 +315,7 @@ object KashmirCatalog {
             id = "walnut_wood",
             name = "Walnut Wood Carving",
             localName = "Doon Kul Craft",
-            originQuarter = "Downtown Srinagar",
+            originQuarter = "Downtown Srinagar & Kupwara",
             description = "Kashmir is the only region in India where seasoned native walnut wood (Juglans regia) grows in abundance. Carvers sculpt lattice screens, heirloom chests, and dining tables in deep undercut (Khokerdar), raised (Jalidar), and floral styles.",
             artisanTip = "True mature walnut wood reveals warm honey-to-chocolate natural grain without heavy dark varnish."
         ),
@@ -317,15 +325,15 @@ object KashmirCatalog {
             localName = "Geometric Cedar Mosaic",
             originQuarter = "Safakadal & Zaina Kadal",
             description = "Hundreds of hand-planed pieces of walnut and deodar pine are interlocked without a single nail into hypnotic star-and-polygon geometric ceilings that naturally insulate historic Kashmiri homes and houseboats.",
-            artisanTip = "Look upward inside Dal Lake houseboats, Jamia Masjid, and heritage cafés to spot classic Chaharkhana and Mouj patterns."
+            artisanTip = "Look upward inside Dal Lake houseboats, Jamia Masjid, and Charar-e-Sharief to spot classic Chaharkhana and Mouj patterns."
         ),
         CraftTradition(
-            id = "sozni",
-            name = "Sozni Needlepoint",
-            localName = "Fine Silk Embroidery",
-            originQuarter = "Srinagar & Budgam",
-            description = "Executed with impossibly fine needles in silk or wool threads, Sozni creates reversible paisley (Buta) and floral borders across shawls and pherans—with intricate jamawar pieces taking master embroiderers over a year.",
-            artisanTip = "Check the reverse side of a Sozni border: fine workmanship remains remarkably neat on both faces."
+            id = "kangri_willow",
+            name = "Willow Wicker & Kangri Weaving",
+            localName = "Kaani & Kangri Craft",
+            originQuarter = "Charar-e-Sharief (Budgam) & Ganderbal",
+            description = "Flexible Kashmiri willow twigs (Veer) are boiled, peeled, and hand-woven into decorative baskets, chairs, and the iconic Kashmiri Kangri—an earthen firepot cradled inside woven wicker to keep warm beneath a wool Pheran in winter.",
+            artisanTip = "Charar-e-Sharief and Hazratbal markets showcase the most intricately braided heritage Kangris."
         ),
         CraftTradition(
             id = "copperware",
@@ -343,7 +351,7 @@ object KashmirCatalog {
             name = "Kashmiri Kahwa",
             localName = "Saffron Green Tea",
             keyIngredients = "Pampore saffron, green cardamom, cinnamon bark, crushed almonds, rose petals",
-            description = "Traditionally brewed in a charcoal-warmed copper Samovar, golden Kahwa is Kashmir's signature gesture of warmth—delicately spiced, fragrant with real saffron strands, and topped with slivered Kashmiri almonds."
+            description = "Traditionally brewed in a charcoal-warmed copper Samovar, golden Kahwa is Kashmir's signature gesture of warmth—delicately spiced, fragrant with real Pampore saffron strands, and topped with slivered Kashmiri almonds."
         ),
         CulinaryTradition(
             id = "noon_chai",
@@ -371,7 +379,7 @@ object KashmirCatalog {
             name = "Kashmiri Pandit Classics",
             localName = "Dum Aloo, Nadru Yakhni & Haak",
             keyIngredients = "Dal Lake lotus stem (Nadru), fennel, dry ginger, yogurt, collard greens",
-            description = "Fragrant vegetarian heritage dishes rely on fennel powder (Saunf), dry ginger (Shonth), Kashmiri red chilies, and curd rather than onion or garlic—highlighting tender lotus stems harvested directly from Dal Lake."
+            description = "Fragrant vegetarian heritage dishes rely on fennel powder (Saunf), dry ginger (Shonth), Kashmiri red chilies, and curd rather than onion or garlic—highlighting tender lotus stems harvested directly from Dal and Wular lakes."
         )
     )
 
@@ -429,7 +437,7 @@ object KashmirCatalog {
         ),
         EtiquetteRule(
             title = "Leave Zero Trace in Lakes & Meadows",
-            guidance = "Kashmir's fragile glacial rivers, Dal Lake lotus beds, and alpine meadows depend on conscious travelers. Carry reusable bottles and pack out all wrappers."
+            guidance = "Kashmir's fragile glacial rivers, Dal & Wular lakes, and offbeat meadows like Bangus and Doodhpathri depend on conscious travelers. Carry reusable bottles and pack out all wrappers."
         )
     )
 
@@ -440,14 +448,14 @@ object KashmirCatalog {
             kashmiriName = "Sonth",
             months = "March – May",
             temperatureRange = "10°C – 22°C",
-            moodSummary = "Almond blossoms in Badamwari, Asia's largest Tulip Garden in full bloom, and emerald shoots unfurling across Mughal terraces.",
+            moodSummary = "Almond blossoms in Badamwari, blooming tulips in Srinagar, swollen glacial falls at Aharbal, and emerald Verinag springs.",
             highlights = listOf(
                 "Indira Gandhi Memorial Tulip Garden blooms (late March – mid April)",
-                "Almond blossom canopy at Badamwari near Hari Parbat",
-                "Swollen snowmelt cascades in Shalimar and Nishat Bagh"
+                "Thundering snowmelt cascades at Aharbal Waterfall (Kulgam) and Verinag (Anantnag)",
+                "Fresh spring blossoms across Shalimar Bagh, Nishat Bagh, and Lolab orchards"
             ),
             packingNote = "Light woolens, breathable layers, and a compact rain jacket for refreshing spring showers.",
-            recommendedSiteIds = listOf("shalimar_bagh", "nishat_bagh", "dal_lake", "pari_mahal")
+            recommendedSiteIds = listOf("shalimar_bagh", "aharbal_waterfall", "verinag_spring", "doodhpathri")
         ),
         KashmirSeason(
             id = "summer",
@@ -455,14 +463,14 @@ object KashmirCatalog {
             kashmiriName = "Grishm",
             months = "June – August",
             temperatureRange = "16°C – 30°C",
-            moodSummary = "Cool pine-scented mountain retreats, blooming lotus petals on Dal Lake, and high wildflower meadows open for trekking.",
+            moodSummary = "High mountain passes open to Gurez, Bangus, and Peer Ki Gali while pink lotuses bloom across Dal and Manasbal lakes.",
             highlights = listOf(
-                "Pink lotus blossoms across Dal and Nigeen lakes (July – August)",
-                "Wildflower hikes in Pahalgam, Aru Valley, and Apharwat ridges",
-                "Pleasant evenings aboard shaded cedar houseboats"
+                "Razdan Pass & Mughal Road open—ideal for Gurez Valley (Bandipora), Bangus (Kupwara), and Peer Ki Gali (Shopian)",
+                "Pink lotus blossoms across Dal Lake and Manasbal Lake (July – August)",
+                "Cool alpine trekking in Sonamarg, Pahalgam, Yusmarg, and Doodhpathri"
             ),
-            packingNote = "Cotton daytime wear, sun hat, sunscreen, plus a fleece jacket for evening breezes and high meadows.",
-            recommendedSiteIds = listOf("pahalgam", "gulmarg", "dal_lake", "shankaracharya_temple")
+            packingNote = "Cotton daytime wear, sun hat, sunscreen, plus a fleece jacket for evening breezes and high passes.",
+            recommendedSiteIds = listOf("gurez_valley", "bangus_valley", "sonamarg", "peer_ki_gali", "manasbal_lake")
         ),
         KashmirSeason(
             id = "autumn",
@@ -470,14 +478,14 @@ object KashmirCatalog {
             kashmiriName = "Harud",
             months = "September – November",
             temperatureRange = "6°C – 20°C",
-            moodSummary = "Kashmir's most poetic season—Chinar avenues blaze crimson and amber while Pampore's plateaus bloom violet with saffron.",
+            moodSummary = "Chinar avenues blaze crimson, Shopian apple orchards glow red, and Pampore's plateaus bloom violet with saffron.",
             highlights = listOf(
-                "Golden-crimson Chinar foliage carpeting Shalimar Bagh and Naseem Bagh",
-                "Pampore saffron crocus harvest (late October – early November)",
-                "Crisp, crystal-clear skies ideal for architectural photography"
+                "Pampore saffron crocus harvest in Pulwama (late October – early November)",
+                "Golden-crimson Chinar foliage at Shalimar Bagh and Kheer Bhawani (Ganderbal)",
+                "Crisp apple-harvest drives through Shopian and ancient temple visits at Martand & Avantipur"
             ),
             packingNote = "Warm sweaters, scarf, and medium jacket as crisp nights drop quickly after sunset.",
-            recommendedSiteIds = listOf("shalimar_bagh", "martand_sun_temple", "pari_mahal", "jamia_masjid")
+            recommendedSiteIds = listOf("pampore_saffron_fields", "shalimar_bagh", "avantipur_temples", "wular_lake_watlab")
         ),
         KashmirSeason(
             id = "winter",
@@ -485,14 +493,14 @@ object KashmirCatalog {
             kashmiriName = "Wandah",
             months = "December – February",
             temperatureRange = "-4°C – 9°C",
-            moodSummary = "Snow-draped cedar roofs, misty frozen lake edges, steaming Kangri firepots, and world-class Himalayan powder in Gulmarg.",
+            moodSummary = "Snow-draped cedar shrines, misty frozen lake edges, steaming Kangris from Budgam, and world-class powder skiing in Gulmarg.",
             highlights = listOf(
-                "Chillai Kalan snowfall magic across Srinagar shrines and pine forests",
-                "Powder skiing and panoramic snow rides on the Gulmarg Gondola",
+                "Chillai Kalan snowfall magic across Srinagar shrines, Baba Reshi, and Charar-e-Sharief",
+                "Powder skiing and panoramic snow rides on the Gulmarg Gondola (Baramulla)",
                 "Cozy winter traditions: Harissa breakfasts, wool Pherans, and saffron Kahwa"
             ),
             packingNote = "Thermal base layers, insulated down coat, waterproof snow boots, wool cap, and warm gloves.",
-            recommendedSiteIds = listOf("gulmarg", "jamia_masjid", "khanqah_e_moula", "dal_lake")
+            recommendedSiteIds = listOf("gulmarg", "baba_reshi_shrine", "charar_e_sharief", "jamia_masjid")
         )
     )
 
@@ -502,7 +510,7 @@ object KashmirCatalog {
             title = "Old Srinagar Heritage Walk",
             subtitle = "Shehr-e-Khas Timber & Craft Lanes",
             duration = "Half Day (4 hrs)",
-            area = "Old City, Srinagar",
+            area = "Srinagar District",
             summary = "Trace six centuries of Kashmiri wooden architecture, Sufi heritage, copper-smith lanes, and neighborhood Kandur bakeries along the historic Jhelum riverfront.",
             stopIds = listOf("khanqah_e_moula", "jamia_masjid", "dal_lake")
         ),
@@ -511,27 +519,45 @@ object KashmirCatalog {
             title = "Royal Mughal Gardens Circuit",
             subtitle = "Boulevard & Zabarwan Terraces",
             duration = "Full Day (6 hrs)",
-            area = "Eastern Dal Shore",
+            area = "Srinagar District",
             summary = "Follow the imperial water channels from morning shikara ripples through Nishat and Shalimar Bagh, culminating in golden sunset from Pari Mahal's cliffside arches.",
             stopIds = listOf("dal_lake", "nishat_bagh", "shalimar_bagh", "pari_mahal")
         ),
         HeritageTrail(
-            id = "ancient_stone_trail",
-            title = "Ancient Stone & Valley Heritage",
-            subtitle = "Srinagar to Lidder Highlands",
-            duration = "Full Day (8 hrs)",
-            area = "Srinagar → Anantnag",
-            summary = "Journey from Srinagar's hilltop Shankaracharya Temple southward to the 8th-century colonnades of Martand Sun Temple and the pine-framed Lidder meadows of Pahalgam.",
-            stopIds = listOf("shankaracharya_temple", "martand_sun_temple", "pahalgam")
+            id = "budgam_shopian_kulgam_trail",
+            title = "Sufi Shrines, Meadows & Mughal Road",
+            subtitle = "Central & Pir Panjal Heartland",
+            duration = "2 Days",
+            area = "Budgam → Shopian → Kulgam",
+            summary = "Journey from Nund Rishi's hilltop sanctuary at Charar-e-Sharief and Doodhpathri's milky streams across Shopian's apple country and Peer Ki Gali to Kulgam's thundering Aharbal Falls.",
+            stopIds = listOf("charar_e_sharief", "doodhpathri", "peer_ki_gali", "aharbal_waterfall")
         ),
         HeritageTrail(
-            id = "alpine_grandeur_loop",
-            title = "Pir Panjal Peaks & Lake",
-            subtitle = "Highland Meadow & Waterfront Contrast",
-            duration = "2 Days",
-            area = "Srinagar ↔ Baramulla",
-            summary = "Experience Kashmir's dramatic elevation shift—from 1,583 m mirrored lotus waterways in Srinagar up to 3,980 m alpine snowfields above Gulmarg.",
-            stopIds = listOf("dal_lake", "gulmarg", "pari_mahal")
+            id = "north_kashmir_grand_loop",
+            title = "North Kashmir Lakes & Frontier Valleys",
+            subtitle = "Ancient Capitals, Wular & Untouched Meadows",
+            duration = "3 Days",
+            area = "Baramulla → Bandipora → Kupwara",
+            summary = "Experience Kashmir's northern majesty—from Parihaspora's 8th-century ruins and Baba Reshi to Wular Lake's vast horizon, Gurez's Dard-Shin canyon, and Kupwara's emerald Bangus and Lolab valleys.",
+            stopIds = listOf("parihaspora_ruins", "baba_reshi_shrine", "wular_lake_watlab", "bangus_valley", "lolab_valley")
+        ),
+        HeritageTrail(
+            id = "saffron_stone_temples_trail",
+            title = "Saffron Fields, Springs & Stone Temples",
+            subtitle = "Classical Dynasties of South Kashmir",
+            duration = "Full Day (8 hrs)",
+            area = "Pulwama → Anantnag",
+            summary = "Follow the Jhelum upstream past Pampore's fragrant saffron plateaus and Avantipur's sculpted 9th-century ruins to Martand Sun Temple and Jahangir's turquoise spring at Verinag.",
+            stopIds = listOf("pampore_saffron_fields", "avantipur_temples", "martand_sun_temple", "verinag_spring")
+        ),
+        HeritageTrail(
+            id = "ganderbal_sindh_circuit",
+            title = "Sindh Valley Springs & Glaciers",
+            subtitle = "Sacred Waters to Thajiwas Snowfields",
+            duration = "Full Day (7 hrs)",
+            area = "Ganderbal District",
+            summary = "Explore Ganderbal's rich tapestry—from Manasbal's lotus waters and Kheer Bhawani's Chinar-shaded spring to Naranag's granite Karkota temples and Sonamarg's gleaming glacier.",
+            stopIds = listOf("manasbal_lake", "kheer_bhawani", "naranag_temples", "sonamarg")
         )
     )
 

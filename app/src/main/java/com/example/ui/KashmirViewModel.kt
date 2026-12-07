@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.KashmirCatalog
+import com.example.data.KashmirDistrict
 import com.example.data.KashmirSite
 import com.example.data.LandmarkCategory
 import com.example.data.SavedPlacesRepository
@@ -21,6 +22,7 @@ data class KashmirUiState(
     val filteredSites: List<KashmirSite> = KashmirCatalog.sites,
     val savedSites: List<KashmirSite> = emptyList(),
     val savedSiteIds: Set<String> = emptySet(),
+    val selectedDistrict: KashmirDistrict? = null,
     val selectedCategory: LandmarkCategory = LandmarkCategory.ALL,
     val searchQuery: String = "",
     val selectedSeasonId: String = defaultSeasonId(),
@@ -40,28 +42,38 @@ class KashmirViewModel(application: Application) : AndroidViewModel(application)
 
     private val repository = SavedPlacesRepository(application.applicationContext)
 
+    private val selectedDistrict = MutableStateFlow<KashmirDistrict?>(null)
     private val selectedCategory = MutableStateFlow(LandmarkCategory.ALL)
     private val searchQuery = MutableStateFlow("")
     private val selectedSeasonId = MutableStateFlow(defaultSeasonId())
     private val selectedDetailSiteId = MutableStateFlow<String?>(null)
 
+    private val filterCriteria = combine(
+        selectedDistrict,
+        selectedCategory,
+        searchQuery
+    ) { district, category, query ->
+        Triple(district, category, query)
+    }
+
     val uiState: StateFlow<KashmirUiState> = combine(
         repository.savedSiteIds,
-        selectedCategory,
-        searchQuery,
+        filterCriteria,
         selectedSeasonId,
         selectedDetailSiteId
-    ) { savedIds, category, query, seasonId, detailId ->
+    ) { savedIds, (district, category, query), seasonId, detailId ->
         val normalizedQuery = query.trim().lowercase()
         val filtered = KashmirCatalog.sites.filter { site ->
+            val matchesDistrict = district == null || site.district == district
             val matchesCategory = category == LandmarkCategory.ALL || category in site.categories
             val matchesQuery = normalizedQuery.isEmpty() ||
                 site.name.lowercase().contains(normalizedQuery) ||
+                site.district.displayName.lowercase().contains(normalizedQuery) ||
                 site.region.lowercase().contains(normalizedQuery) ||
                 site.kashmiriSubtitle.lowercase().contains(normalizedQuery) ||
                 site.tagline.lowercase().contains(normalizedQuery) ||
                 site.era.lowercase().contains(normalizedQuery)
-            matchesCategory && matchesQuery
+            matchesDistrict && matchesCategory && matchesQuery
         }
         val savedList = KashmirCatalog.sites.filter { it.id in savedIds }
 
@@ -71,6 +83,7 @@ class KashmirViewModel(application: Application) : AndroidViewModel(application)
             filteredSites = filtered,
             savedSites = savedList,
             savedSiteIds = savedIds,
+            selectedDistrict = district,
             selectedCategory = category,
             searchQuery = query,
             selectedSeasonId = seasonId,
@@ -82,6 +95,10 @@ class KashmirViewModel(application: Application) : AndroidViewModel(application)
         initialValue = KashmirUiState()
     )
 
+    fun onDistrictSelected(district: KashmirDistrict?) {
+        selectedDistrict.value = if (selectedDistrict.value == district) null else district
+    }
+
     fun onCategorySelected(category: LandmarkCategory) {
         selectedCategory.value = category
     }
@@ -91,6 +108,7 @@ class KashmirViewModel(application: Application) : AndroidViewModel(application)
     }
 
     fun resetFilters() {
+        selectedDistrict.value = null
         selectedCategory.value = LandmarkCategory.ALL
         searchQuery.value = ""
     }

@@ -9,13 +9,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.FilterVintage
 import androidx.compose.material.icons.rounded.LocalFlorist
+import androidx.compose.material.icons.rounded.LocationCity
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Terrain
@@ -44,6 +45,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -52,9 +54,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.KashmirCatalog
+import com.example.data.KashmirDistrict
 import com.example.data.LandmarkCategory
 import com.example.ui.KashmirUiState
 import com.example.ui.components.EditorialSectionHeader
@@ -66,6 +70,7 @@ import com.example.ui.components.LandmarkListCard
 fun ExploreScreen(
     uiState: KashmirUiState,
     onSearchQueryChanged: (String) -> Unit,
+    onDistrictSelected: (KashmirDistrict?) -> Unit,
     onCategorySelected: (LandmarkCategory) -> Unit,
     onResetFilters: () -> Unit,
     onSiteClick: (String) -> Unit,
@@ -75,7 +80,8 @@ fun ExploreScreen(
 ) {
     val activeSeason = KashmirCatalog.seasons.firstOrNull { it.id == uiState.selectedSeasonId }
         ?: KashmirCatalog.seasons.first()
-    val showFeaturedCarousel = uiState.selectedCategory == LandmarkCategory.ALL &&
+    val showFeaturedCarousel = uiState.selectedDistrict == null &&
+        uiState.selectedCategory == LandmarkCategory.ALL &&
         uiState.searchQuery.isBlank()
 
     LazyColumn(
@@ -144,6 +150,43 @@ fun ExploreScreen(
                         .widthIn(max = 640.dp)
                         .testTag("search_landmarks_input")
                 )
+            }
+        }
+
+        // All 10 Districts Horizontal Browser
+        item(key = "districts_header") {
+            EditorialSectionHeader(
+                kicker = stringResource(R.string.districts_section_kicker),
+                title = stringResource(R.string.districts_section_title),
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+        }
+
+        item(key = "districts_carousel") {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item(key = "district_all") {
+                    DistrictSelectorCard(
+                        title = stringResource(R.string.all_districts_label),
+                        subtitle = "Complete Valley Guide",
+                        placeCount = uiState.allSites.size,
+                        selected = uiState.selectedDistrict == null,
+                        onClick = { onDistrictSelected(null) },
+                        modifier = Modifier.testTag("district_card_all")
+                    )
+                }
+                items(KashmirDistrict.entries, key = { it.name }) { district ->
+                    DistrictSelectorCard(
+                        title = district.displayName,
+                        subtitle = district.epithet,
+                        placeCount = KashmirCatalog.countByDistrict(district),
+                        selected = uiState.selectedDistrict == district,
+                        onClick = { onDistrictSelected(district) },
+                        modifier = Modifier.testTag("district_card_${district.name.lowercase()}")
+                    )
+                }
             }
         }
 
@@ -222,13 +265,25 @@ fun ExploreScreen(
 
         // All / Filtered Sites Section Header
         item(key = "all_sites_header") {
-            val sectionTitle = if (uiState.selectedCategory == LandmarkCategory.ALL) {
-                stringResource(R.string.all_sites_title)
+            val districtLabel = uiState.selectedDistrict?.displayName
+            val categoryLabel = if (uiState.selectedCategory == LandmarkCategory.ALL) {
+                null
             } else {
                 stringResource(uiState.selectedCategory.labelRes)
             }
+            val sectionTitle = when {
+                districtLabel != null && categoryLabel != null -> "$districtLabel • $categoryLabel"
+                districtLabel != null -> "$districtLabel District"
+                categoryLabel != null -> categoryLabel
+                else -> stringResource(R.string.all_sites_title)
+            }
+            val kickerText = if (uiState.selectedDistrict != null) {
+                "${uiState.selectedDistrict.epithet} • ${uiState.filteredSites.size} places"
+            } else {
+                "${uiState.filteredSites.size} curated places across 10 districts"
+            }
             EditorialSectionHeader(
-                kicker = "${uiState.filteredSites.size} curated places",
+                kicker = kickerText,
                 title = sectionTitle,
                 modifier = Modifier.padding(horizontal = 20.dp)
             )
@@ -295,6 +350,99 @@ fun ExploreScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun DistrictSelectorCard(
+    title: String,
+    subtitle: String,
+    placeCount: Int,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val containerColor = if (selected) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerLowest
+    }
+    val titleColor = if (selected) {
+        MaterialTheme.colorScheme.onPrimary
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+    val subtitleColor = if (selected) {
+        MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+    val badgeBg = if (selected) {
+        MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.2f)
+    } else {
+        MaterialTheme.colorScheme.secondaryContainer
+    }
+    val badgeText = if (selected) {
+        MaterialTheme.colorScheme.onPrimary
+    } else {
+        MaterialTheme.colorScheme.onSecondaryContainer
+    }
+
+    Surface(
+        modifier = modifier
+            .width(168.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(onClick = onClick),
+        shape = MaterialTheme.shapes.medium,
+        color = containerColor,
+        border = BorderStroke(
+            width = if (selected) 1.5.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)
+        ),
+        tonalElevation = if (selected) 3.dp else 0.dp
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.LocationCity,
+                    contentDescription = null,
+                    tint = if (selected) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = badgeBg
+                ) {
+                    Text(
+                        text = "$placeCount",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = badgeText,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                    )
+                }
+            }
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = titleColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = subtitleColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

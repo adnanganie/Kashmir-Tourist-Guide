@@ -4,6 +4,22 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.example.R
 
+enum class KashmirDistrict(
+    val displayName: String,
+    val epithet: String
+) {
+    SRINAGAR("Srinagar", "Lakes & Mughal Gardens"),
+    ANANTNAG("Anantnag", "Springs & Lidder Valley"),
+    BARAMULLA("Baramulla", "Gulmarg & Ancient Capitals"),
+    BUDGAM("Budgam", "High Meadows & Sufi Heritage"),
+    SHOPIAN("Shopian", "Mughal Road & Apple Orchards"),
+    KUPWARA("Kupwara", "Bangus & Lolab Valleys"),
+    BANDIPORA("Bandipora", "Wular Lake & Gurez Highlands"),
+    GANDERBAL("Ganderbal", "Sonamarg & Sacred Springs"),
+    PULWAMA("Pulwama", "Saffron Fields & Stone Ruins"),
+    KULGAM("Kulgam", "Aharbal Falls & Sufi Shrines")
+}
+
 enum class LandmarkCategory(@StringRes val labelRes: Int) {
     ALL(R.string.cat_all),
     LANDMARKS(R.string.cat_landmarks),
@@ -18,6 +34,7 @@ data class KashmirSite(
     val name: String,
     val kashmiriSubtitle: String,
     val region: String,
+    val district: KashmirDistrict,
     val categories: List<LandmarkCategory>,
     val era: String,
     val elevation: String,

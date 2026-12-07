@@ -122,6 +122,7 @@ fun KashmirApp(
                     ExploreScreen(
                         uiState = uiState,
                         onSearchQueryChanged = viewModel::onSearchQueryChanged,
+                        onDistrictSelected = viewModel::onDistrictSelected,
                         onCategorySelected = viewModel::onCategorySelected,
                         onResetFilters = viewModel::resetFilters,
                         onSiteClick = ::openSite,

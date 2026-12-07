@@ -10,14 +10,17 @@
     <!-- Explore Screen -->
     <string name="hero_kicker">PARADISE ON EARTH</string>
     <string name="hero_title">Vale of Kashmir</string>
-    <string name="hero_subtitle">Mughal gardens, sacred cedar shrines, and high Himalayan meadows curated for thoughtful travelers.</string>
-    <string name="search_landmarks_placeholder">Search Srinagar, gardens, shrines…</string>
+    <string name="hero_subtitle">Mughal gardens, sacred cedar shrines, and high Himalayan meadows across all 10 districts of Kashmir.</string>
+    <string name="search_landmarks_placeholder">Search districts, gardens, valleys, shrines…</string>
     <string name="clear_search_cd">Clear search</string>
+    <string name="districts_section_kicker">10 DISTRICTS OF THE VALLEY</string>
+    <string name="districts_section_title">Explore by District</string>
+    <string name="all_districts_label">All Districts</string>
     <string name="featured_heritage_title">Signature Landmarks</string>
     <string name="featured_heritage_subtitle">Timeless monuments &amp; alpine icons</string>
     <string name="all_sites_title">Landmarks &amp; Cultural Sites</string>
     <string name="no_matching_sites_title">No places match your filter</string>
-    <string name="no_matching_sites_body">Try clearing your search or switching to another heritage category.</string>
+    <string name="no_matching_sites_body">Try clearing your search or switching district or category filters.</string>
     <string name="reset_filters_action">Show all places</string>
 
     <!-- Categories -->

@@ -286,7 +286,7 @@ fun SiteDetailScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = site.region.uppercase(),
+                                    text = "${site.district.displayName} District • ${site.region}".uppercase(),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.secondary
                                 )
