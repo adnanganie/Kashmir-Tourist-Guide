@@ -1,0 +1,77 @@
+<resources>
+    <string name="app_name">Kashmir Guide</string>
+
+    <!-- Navigation -->
+    <string name="nav_explore">Explore</string>
+    <string name="nav_culture">Culture</string>
+    <string name="nav_trails">Trails</string>
+    <string name="nav_saved">Saved</string>
+
+    <!-- Explore Screen -->
+    <string name="hero_kicker">PARADISE ON EARTH</string>
+    <string name="hero_title">Vale of Kashmir</string>
+    <string name="hero_subtitle">Mughal gardens, sacred cedar shrines, and high Himalayan meadows curated for thoughtful travelers.</string>
+    <string name="search_landmarks_placeholder">Search Srinagar, gardens, shrines…</string>
+    <string name="clear_search_cd">Clear search</string>
+    <string name="featured_heritage_title">Signature Landmarks</string>
+    <string name="featured_heritage_subtitle">Timeless monuments &amp; alpine icons</string>
+    <string name="all_sites_title">Landmarks &amp; Cultural Sites</string>
+    <string name="no_matching_sites_title">No places match your filter</string>
+    <string name="no_matching_sites_body">Try clearing your search or switching to another heritage category.</string>
+    <string name="reset_filters_action">Show all places</string>
+
+    <!-- Categories -->
+    <string name="cat_all">All</string>
+    <string name="cat_landmarks">Landmarks</string>
+    <string name="cat_gardens">Mughal Gardens</string>
+    <string name="cat_sacred">Sacred Heritage</string>
+    <string name="cat_valleys">Alpine Valleys</string>
+    <string name="cat_cultural">Living Culture</string>
+
+    <!-- Detail Screen -->
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_save_place">Save place</string>
+    <string name="cd_remove_saved_place">Remove saved place</string>
+    <string name="cd_share_place">Share landmark guide</string>
+    <string name="label_elevation">Elevation</string>
+    <string name="label_best_season">Best Season</string>
+    <string name="label_timings">Visiting Hours</string>
+    <string name="label_era">Heritage Era</string>
+    <string name="section_story">History &amp; Architecture</string>
+    <string name="section_cultural_significance">Cultural Significance</string>
+    <string name="section_highlights">What Not to Miss</string>
+    <string name="section_visitor_tips">Local Etiquette &amp; Tips</string>
+    <string name="action_open_maps">Open in Maps</string>
+    <string name="action_share_guide">Share</string>
+    <string name="maps_unavailable_message">No maps application found on this device.</string>
+    <string name="share_chooser_title">Share Kashmir Landmark</string>
+
+    <!-- Culture Screen -->
+    <string name="culture_header_kicker">LIVING HERITAGE</string>
+    <string name="culture_header_title">Arts, Craft &amp; Tradition</string>
+    <string name="culture_header_subtitle">Centuries of Kashmiri artistry—from hand-spun Pashmina looms to saffron-infused Kahwa hospitality.</string>
+    <string name="culture_section_crafts">Master Crafts of Kashmir</string>
+    <string name="culture_section_cuisine">Wazwan &amp; Tea Rituals</string>
+    <string name="culture_section_phrases">Essential Kashmiri Phrases</string>
+    <string name="culture_section_etiquette">Cultural Etiquette</string>
+
+    <!-- Trails & Seasons Screen -->
+    <string name="trails_header_kicker">FOUR SEASONS &amp; ROUTES</string>
+    <string name="trails_header_title">Seasonal Journeys</string>
+    <string name="trails_header_subtitle">Plan around Kashmir\'s four distinct seasons and follow curated cultural heritage circuits.</string>
+    <string name="trails_section_seasons">Kashmir Through the Year</string>
+    <string name="trails_section_routes">Curated Heritage Trails</string>
+    <string name="trail_stops_label">Stops on this trail</string>
+    <string name="season_best_sites_label">Ideal places this season</string>
+
+    <!-- Saved Screen -->
+    <string name="saved_header_kicker">YOUR COLLECTION</string>
+    <string name="saved_header_title">Saved Places</string>
+    <string name="saved_header_subtitle">Landmarks and cultural sites bookmarked for your Kashmir journey.</string>
+    <string name="saved_empty_title">Your travel journal is empty</string>
+    <string name="saved_empty_body">Tap the bookmark icon on any landmark, Mughal garden, or historic shrine to keep it close at hand.</string>
+    <string name="saved_empty_cta">Explore Kashmir</string>
+
+    <!-- Adaptive Empty Detail -->
+    <string name="select_place_prompt">Select a landmark or cultural site to read its heritage story and visitor guide.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Kashmir Guide",
+  "description": "An editorial tourism guide highlighting Kashmir's iconic landmarks, Mughal gardens, sacred heritage sites, living crafts, and seasonal trails.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
